@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RPFI Vaccination Management</title>
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: #f8fafc;
+  display: flex;
+  min-height: 100vh;
+  color: #0f172a;
+}
+
+.sidebar {
+  width: 260px;
+  background: #0f172a;
+  color: white;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+}
+
+.logo-section {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.logo-section img {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: white;
+  padding: 4px;
+  margin-bottom: 16px;
+}
+
+.logo-section h2 {
+  font-size: 18px;
+  line-height: 1.4;
+}
+
+.menu {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.menu button {
+  padding: 14px 16px;
+  border: none;
+  border-radius: 14px;
+  background: transparent;
+  color: white;
+  text-align: left;
+  cursor: pointer;
+  transition: 0.2s ease;
+  font-size: 15px;
+}
+
+.menu button:hover,
+.menu button.active {
+  background: #ff753a;
+}
+
+.main-content {
+  flex: 1;
+  padding: 24px;
+}
+
+.topbar {
+  background: white;
+  padding: 24px;
+  border-radius: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+}
+
+.topbar h1 {
+  font-size: 28px;
+  margin-bottom: 6px;
+}
+
+.topbar p {
+  color: #64748b;
+  font-size: 14px;
+}
+
+.topbar button {
+  padding: 14px 20px;
+  border: none;
+  border-radius: 14px;
+  background: #ff753a;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+.card {
+  background: white;
+  padding: 24px;
+  border-radius: 24px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+}
+
+.card h3 {
+  color: #64748b;
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+.card h2 {
+  font-size: 32px;
+}
+
+.content-grid {
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  gap: 24px;
+}
+
+.form-card {
+  background: white;
+  padding: 24px;
+  border-radius: 24px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+  height: fit-content;
+}
+
+.form-card h2 {
+  margin-bottom: 20px;
+  font-size: 22px;
+}
+
+.form-group {
+  margin-bottom: 18px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 14px;
+  color: #475569;
+  font-weight: 600;
+}
+
+.form-group input,
+.form-group select {
+  width: 100%;
+  padding: 14px;
+  border-radius: 14px;
+  border: 1px solid #cbd5e1;
+  outline: none;
+  font-size: 14px;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  border-color: #ff753a;
+}
+
+.save-btn {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 14px;
+  background: #ff753a;
+  color: white;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.table-section {
+  background: white;
+  border-radius: 24px;
+  padding: 24px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+  overflow-x: auto;
+}
+
+.table-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.table-header h2 {
+  font-size: 22px;
+}
+
+.table-header input {
+  padding: 12px 16px;
+  border-radius: 12px;
+  border: 1px solid #cbd5e1;
+  outline: none;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+table th {
+  background: #f1f5f9;
+  padding: 14px;
+  text-align: left;
+  font-size: 14px;
+  color: #475569;
+}
+
+table td {
+  padding: 16px 14px;
+  border-bottom: 1px solid #e2e8f0;
+  font-size: 14px;
+}
+
+.status {
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: bold;
+  display: inline-block;
+}
+
+.completed {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.pending {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.overdue {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+@media (max-width: 1100px) {
+
+  .content-grid {
+    grid-template-columns: 1fr;
+  }
+
+}
+
+@media (max-width: 900px) {
+
+  .sidebar {
+    display: none;
+  }
+
+  .topbar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+}
+</style>
+</head>
+
+<body>
+<aside class="sidebar">
+  <div class="logo-section">
+    <img src="LOGO2.png" alt="Logo">
+
+    <h2>RIZAL POULTRY<br>FARMS INC.</h2>
+  </div>
+
+  <div class="menu">
+    <button onclick="goToDashboard()">Dashboard</button>
+    <button onclick="goToDailyRecords()">Daily Records</button>
+    <button onclick="goToFeedInventory()">Feed Inventory</button>
+    <button onclick="goToMedication()">Medication</button>
+    <button class="active">Vaccination</button>
+    <button onclick="goToMortality()">Mortality</button>
+    <button onclick="goToReports()">Reports</button>
+    <button onclick="goToSettings()">Settings</button>
+  </div>
+</aside>
+
+<main class="main-content">
+  <div class="topbar">
+    <div>
+      <h1>Vaccination Management</h1>
+      <p>Manage poultry vaccination schedules and records.</p>
+    </div>
+    <button id="reportBtn">Generate Report</button>
+  </div>
+
+  <div class="cards">
+    <div class="card">
+      <h3>Total Vaccinations</h3>
+      <h2 id="totalVaccinations">24</h2>
+    </div>
+
+    <div class="card">
+      <h3>Completed</h3>
+      <h2 id="completedCount">18</h2>
+    </div>
+
+    <div class="card">
+      <h3>Pending</h3>
+      <h2 id="pendingCount">4</h2>
+    </div>
+
+    <div class="card">
+      <h3>Overdue</h3>
+      <h2 id="overdueCount">2</h2>
+    </div>
+  </div>
+
+  <div class="content-grid">
+    <div class="form-card">
+      <h2>Add Vaccination</h2>
+      <div class="form-group">
+        <label>Vaccine Name</label>
+        <input type="text" id="vaccineName" placeholder="Enter vaccine name">
+      </div>
+
+      <div class="form-group">
+        <label>Batch</label>
+        <select id="batch">
+          <option>Batch A-101</option>
+          <option>Batch A-102</option>
+          <option>Batch B-201</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Vaccination Date</label>
+        <input type="date" id="vaccinationDate">
+      </div>
+
+      <div class="form-group">
+        <label>Status</label>
+        <select id="status">
+          <option>Completed</option>
+          <option>Pending</option>
+          <option>Overdue</option>
+        </select>
+      </div>
+
+      <button class="save-btn" id="addVaccinationBtn">
+        Add Vaccination
+      </button>
+    </div>
+
+    <div class="table-section">
+      <div class="table-header">
+        <h2>Vaccination Records</h2>
+        <input type="text" id="searchInput" placeholder="Search vaccinations...">
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Vaccine</th>
+            <th>Batch</th>
+            <th>Date</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+
+        <tbody id="vaccinationTable">
+          <tr>
+            <td>Newcastle Vaccine</td>
+            <td>Batch A-101</td>
+            <td>May 08, 2026</td>
+            <td>
+              <span class="status completed">Completed</span>
+            </td>
+          </tr>
+
+          <tr>
+            <td>Gumboro Vaccine</td>
+            <td>Batch A-102</td>
+            <td>May 12, 2026</td>
+            <td>
+              <span class="status pending">Pending</span>
+            </td>
+          </tr>
+
+          <tr>
+            <td>Fowl Pox Vaccine</td>
+            <td>Batch B-201</td>
+            <td>Apr 28, 2026</td>
+            <td>
+              <span class="status overdue">Overdue</span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</main>
+<script>
+  function goToDashboard() {
+    window.location.href = "dashboard.html";
+  }
+
+  function goToDailyRecords() {
+    window.location.href = "daily records.html";
+  }
+
+  function goToFeedInventory() {
+    window.location.href = "feed inventory.html";
+  }
+
+  function goToMedication() {
+    window.location.href = "medication.html";
+  }
+
+  function goToMortality() {
+    window.location.href = "mortality.html";
+  }
+
+  function goToReports() {
+    window.location.href = "reports.html";
+  }
+
+  function goToSettings() {
+    window.location.href = "settings.html";
+  }
+
+const vaccineName =
+  document.getElementById('vaccineName');
+
+const batch =
+  document.getElementById('batch');
+
+const vaccinationDate =
+  document.getElementById('vaccinationDate');
+
+const status =
+  document.getElementById('status');
+
+const addVaccinationBtn =
+  document.getElementById('addVaccinationBtn');
+
+const vaccinationTable =
+  document.getElementById('vaccinationTable');
+
+const searchInput =
+  document.getElementById('searchInput');
+
+const totalVaccinations =
+  document.getElementById('totalVaccinations');
+
+const completedCount =
+  document.getElementById('completedCount');
+
+const pendingCount =
+  document.getElementById('pendingCount');
+
+const overdueCount =
+  document.getElementById('overdueCount');
+
+const reportBtn =
+  document.getElementById('reportBtn');
+
+let vaccinationCounter = 24;
+addVaccinationBtn.addEventListener('click', function () {
+  const vaccine = vaccineName.value;
+  const batchValue = batch.value;
+  const date = vaccinationDate.value;
+  const statusValue = status.value;
+
+  if (
+    vaccine === '' ||
+    date === ''
+  ) {
+    alert('Please complete all fields.');
+    return;
+  }
+
+  let statusClass = '';
+  if (statusValue === 'Completed') {
+    statusClass = 'completed';
+  }
+
+  else if (statusValue === 'Pending') {
+    statusClass = 'pending';
+  }
+
+  else {
+    statusClass = 'overdue';
+  }
+
+  const formattedDate = new Date(date).toLocaleDateString(
+    'en-US',
+    {
+      year: 'numeric',
+      month: 'short',
+      day: '2-digit'
+    }
+  );
+
+  const row = document.createElement('tr');
+  row.innerHTML = `
+    <td>${vaccine}</td>
+    <td>${batchValue}</td>
+    <td>${formattedDate}</td>
+    <td>
+      <span class="status ${statusClass}">
+        ${statusValue}
+      </span>
+    </td>
+  
+  `;
+
+  vaccinationTable.prepend(row);
+  vaccinationCounter++;
+  totalVaccinations.textContent =
+    vaccinationCounter;
+  updateCounts();
+
+  vaccineName.value = '';
+  vaccinationDate.value = '';
+  status.selectedIndex = 0;
+
+  alert('Vaccination record added successfully.');
+});
+
+searchInput.addEventListener('keyup', function () {
+  const value = searchInput.value.toLowerCase();
+  const rows =
+    vaccinationTable.querySelectorAll('tr');
+  rows.forEach(function (row) {
+    const text =
+      row.innerText.toLowerCase();
+    if (text.includes(value)) {
+      row.style.display = '';
+    }
+
+    else {
+      row.style.display = 'none';
+    }
+
+  });
+});
+
+function updateCounts() {
+  const rows =
+    vaccinationTable.querySelectorAll('tr');
+  let completed = 0;
+  let pending = 0;
+  let overdue = 0;
+
+  rows.forEach(function (row) {
+    const statusText =
+      row.querySelector('.status').innerText;
+
+    if (statusText === 'Completed') {
+      completed++;
+    }
+
+    if (statusText === 'Pending') {
+      pending++;
+    }
+
+    if (statusText === 'Overdue') {
+      overdue++;
+    }
+
+  });
+
+  completedCount.textContent = completed;
+  pendingCount.textContent = pending;
+  overdueCount.textContent = overdue;
+
+}
+
+reportBtn.addEventListener('click', function () {
+
+  const totalRecords =
+    vaccinationTable.querySelectorAll('tr').length;
+
+  alert(
+    `Vaccination Report\n\n` +
+    `Total Vaccinations: ${vaccinationCounter}\n` +
+    `Completed: ${completedCount.textContent}\n` +
+    `Pending: ${pendingCount.textContent}\n` +
+    `Overdue: ${overdueCount.textContent}\n` +
+    `Total Records: ${totalRecords}`
+  );
+});
+</script>
+</body>
+</html>
